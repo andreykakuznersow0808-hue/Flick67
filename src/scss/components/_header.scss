@@ -1,0 +1,97 @@
+.logo {
+  @include row(3px);
+
+  color: $blue-color;
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.057em;
+
+  svg { color: $navy-color; }
+
+  @include below('mobile') {
+    font-size: 24px;
+
+    svg {
+      width: 30px;
+      height: 26px;
+    }
+  }
+}
+
+.header {
+  position: relative;
+  z-index: 2;
+  background: $white-color;
+
+  &__inner {
+    @include row(0, space-between);
+
+    min-height: 84px;
+  }
+
+  &__list {
+    @include row(clamp(36px, 4vw, 58px));
+  }
+
+  &__link {
+    display: block;
+    padding-block: 12px;
+    font-weight: 600;
+
+    @include motion { transition: color 180ms; }
+    &:hover { color: $blue-color; }
+  }
+
+  @include below('tablet') {
+    &__inner { min-height: 74px; }
+    &__list { gap: clamp(20px, 3.65vw, 40px); }
+    &__link { font-size: 14px; }
+  }
+
+  @include below('mobile') {
+    &__inner {
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    &__nav {
+      width: 100%;
+      padding-bottom: 16px;
+      background: $white-color;
+    }
+
+    .burger:not([hidden]) + &__nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      padding-inline: var(--gutter);
+    }
+
+    .burger:not([hidden])[aria-expanded='false'] + &__nav { display: none; }
+
+    &__list { display: block; }
+
+    &__link {
+      border-top: 1px solid $border-color;
+      padding-block: 15px;
+      font-size: 18px;
+    }
+  }
+}
+
+.burger {
+  @include burger;
+
+  display: none;
+  margin-right: -10px;
+
+  @include below('mobile') {
+    &:not([hidden]) { display: block; }
+  }
+}
+
+body:not(:has(main section:target)) [href='#overview'] { color: $blue-color; }
+
+@each $section in overview, technologies, specifications, models {
+  body:has(##{$section}:target) [href='##{$section}'] { color: $blue-color; }
+}
