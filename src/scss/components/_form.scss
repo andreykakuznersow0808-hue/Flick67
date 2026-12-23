@@ -1,0 +1,86 @@
+.form {
+  width: min(480px, 100% - 32px);
+  max-height: 92dvh;
+  padding: clamp(18px, 4vw, 32px);
+  border: none;
+  border-radius: 22px;
+  background-color: $white-color;
+  color: $text-color;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: $backdrop-color;
+  }
+
+  &__header {
+    @include row(12px, space-between);
+
+    margin-bottom: $gap-large;
+  }
+
+  &__title {
+    font-size: clamp(22px, 5vw, 30px);
+    letter-spacing: -0.045em;
+  }
+
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: $ice-color;
+
+    &:hover { color: $blue-color; }
+  }
+}
+
+.form__body {
+  display: grid;
+  gap: $gap-medium;
+}
+
+.form__field {
+  display: grid;
+  min-width: 0;
+  gap: $gap-small;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form__input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  font-weight: 400;
+  font-size: 16px;
+  background: $white-color;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  resize: vertical;
+
+  &:focus {
+    border-color: $blue-color;
+    outline: 2px solid $focus-ring-color;
+    outline-offset: 1px;
+  }
+
+  &::placeholder { color: $muted-color; }
+}
+
+.form__note {
+  font-size: 14px;
+  color: $muted-color;
+}
+
+.form__submit {
+  border-radius: 10px;
+  padding: 14px 20px;
+  color: $white-color;
+  background-color: $blue-color;
+  font-weight: 700;
+
+  @include motion { transition: background-color 200ms; }
+
+  &:hover { background-color: $navy-color; }
+}
